@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Liste des salles</h1>
+<form method="get">
+  <input type="number" name="capacite_min" min="1" placeholder="Capacité minimale"
+         aria-label="Capacité minimale" value="{{ capacite_min or '' }}">
+  <select name="type" aria-label="Type">
+    <option value="">Tous les types</option>
+    {% for t in types %}<option {{ 'selected' if t == type_choisi }}>{{ t }}</option>{% endfor %}
+  </select>
+  <button>Filtrer</button>
+</form>
+<table>
+  <tr><th>Code</th><th>Bâtiment</th><th>Capacité</th><th>Type</th><th>Projecteur</th></tr>
+  {% for s in salles %}
+  <tr>
+    <td><a href="{{ url_for('salles.detail', salle_id=s.id) }}">{{ s.code }}</a></td>
+    <td>{{ s.batiment }}</td><td>{{ s.capacite }}</td><td>{{ s.type }}</td>
+    <td>{{ "Oui" if s.projecteur else "Non" }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">Aucune salle ne correspond.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

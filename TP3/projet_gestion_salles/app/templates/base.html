@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Salles{% endblock %}</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;margin:0;color:#1f2933;background:#f4f6f8}
+    header{background:#1f4e79;padding:14px 32px}
+    header a{color:#fff;text-decoration:none;margin-right:20px}
+    main{max-width:900px;margin:24px auto;padding:0 20px}
+    table{width:100%;border-collapse:collapse;background:#fff;margin-top:16px}
+    th,td{text-align:left;padding:10px;border-bottom:1px solid #d9e0e6}
+    input,select,button{padding:8px;font-size:15px}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{{ url_for('salles.liste') }}"><strong>Salles de cours</strong></a>
+    <a href="{{ url_for('api.doc') }}">Documentation de l'API</a>
+  </header>
+  <main>{% block contenu %}{% endblock %}</main>
+</body>
+</html>

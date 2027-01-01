@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Bibliothèque{% endblock %}</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;margin:0;color:#1f2933;background:#f5f7f6}
+    header{background:#0c4b33;color:#fff;padding:14px 32px}
+    header a{color:#fff;text-decoration:none;margin-right:20px}
+    main{max-width:900px;margin:24px auto;padding:0 20px}
+    table{width:100%;border-collapse:collapse;background:#fff;margin-top:16px}
+    th,td{text-align:left;padding:10px;border-bottom:1px solid #dde3e0}
+    input,button{padding:8px;font-size:15px}
+    .non{color:#a61b1b}.oui{color:#0c6b3f}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{% url 'bibliotheque:livre-liste' %}"><strong>Bibliothèque universitaire</strong></a>
+    <a href="{% url 'admin:index' %}">Administration</a>
+    <a href="/api/livres/">API</a>
+  </header>
+  <main>{% block contenu %}{% endblock %}</main>
+</body>
+</html>

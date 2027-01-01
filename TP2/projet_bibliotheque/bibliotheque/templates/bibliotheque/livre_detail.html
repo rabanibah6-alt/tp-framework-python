@@ -1,0 +1,12 @@
+{% extends "bibliotheque/base.html" %}
+{% block titre %}{{ livre.titre }}{% endblock %}
+{% block contenu %}
+<h1>{{ livre.titre }}</h1>
+<table>
+  <tr><th>ISBN</th><td>{{ livre.isbn }}</td></tr>
+  <tr><th>Auteur(s)</th><td>{{ livre.auteurs.all|join:", " }}</td></tr>
+  <tr><th>Année</th><td>{{ livre.annee }}</td></tr>
+  <tr><th>Exemplaires libres</th><td>{{ livre.libres }} sur {{ livre.exemplaires }}</td></tr>
+</table>
+<p><a href="{% url 'bibliotheque:livre-liste' %}">Retour au catalogue</a></p>
+{% endblock %}

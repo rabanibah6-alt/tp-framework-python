@@ -1,0 +1,23 @@
+{% extends "bibliotheque/base.html" %}
+{% block titre %}Catalogue{% endblock %}
+{% block contenu %}
+<h1>Catalogue des livres</h1>
+<form method="get">
+  <input name="q" value="{{ q }}" placeholder="Titre ou auteur" aria-label="Recherche">
+  <button>Rechercher</button>
+</form>
+<table>
+  <tr><th>Titre</th><th>Auteur(s)</th><th>Année</th><th>Disponibilité</th></tr>
+  {% for livre in livres %}
+  <tr>
+    <td><a href="{% url 'bibliotheque:livre-detail' livre.pk %}">{{ livre.titre }}</a></td>
+    <td>{{ livre.auteurs.all|join:", " }}</td>
+    <td>{{ livre.annee }}</td>
+    <td>{% if livre.libres > 0 %}<span class="oui">{{ livre.libres }} sur {{ livre.exemplaires }}</span>
+        {% else %}<span class="non">Tous empruntés</span>{% endif %}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">Aucun livre trouvé.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
